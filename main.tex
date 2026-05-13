@@ -1,0 +1,99 @@
+\documentclass[a4paper, 12pt, notitlepage]{article}
+\input{packages}
+
+\begin{document}
+
+\title{Relatório LOAC — Circuitos Lógicos}
+\author{Isaque Misael Castor Diniz Pinheiro \\
+Kayky Gabriel de Souza Lopes \\
+Luiz Henrique Lucas Pereira}
+\date{Maio de 2026}
+\maketitle
+
+\section{Esteira de Transporte}
+
+\subsection{Descrição do Problema}
+
+O problema da Esteira de Transporte consiste em implementar um circuito lógico que controla a operação de uma esteira de transporte por meio de quatro sinais de entrada independentes denominados A, B, C e D. Cada um desses sinais representa um sensor ou comando de controle que pode estar ativo (nível lógico 1) ou inativo (nível lógico 0). O circuito deve processar estes sinais e produzir um sinal de saída S que ativa um indicador visual (LED) quando as condições especificadas são atendidas. Especificamente, o LED acende quando há uma ativação simultânea dos sensores A e B, ou quando há uma ativação simultânea dos sensores C e D, permitindo assim o controle automático da esteira através de múltiplos pontos de acionamento.
+
+\subsection{Equação Booleana}
+
+A função lógica que governa o comportamento do circuito é expressa pela seguinte equação booleana:
+
+\begin{equation}
+S = (A \land B) \lor (C \land D)
+\label{eq:esteira}
+\end{equation}
+
+onde $\land$ representa a operação lógica AND (E) e $\lor$ representa a operação lógica OR (OU). Esta equação garante que a saída S assume nível lógico 1 sempre que uma das duas condições é satisfeita: ambos A e B estão em nível 1, ou ambos C e D estão em nível 1.
+
+\subsection{Implementação no TinkerCAD}
+
+O circuito foi implementado no simulador TinkerCAD utilizando componentes lógicos padrão da série 74HC \cite{tinkercad}. A estrutura do circuito é constituída de dois circuitos integrados principais: o chip 74HC08, que implementa as portas lógicas AND, e o chip 74HC32, que implementa a porta lógica OR necessária para combinar os resultados das duas operações AND. Os quatro sinais de entrada (A, B, C, D) são fornecidos através de um interruptor DIP de 4 posições, permitindo a seleção individual de cada nível lógico de entrada durante a simulação. A saída S do circuito aciona um LED vermelho através de um resistor de proteção que limita a corrente, evitando assim danos ao componente. Este resistor também funciona como dissipador de calor e garante que o LED funcione dentro de seus parâmetros nominais de corrente e brilho.
+
+\subsection{Tabela Verdade}
+
+A tabela a seguir apresenta as principais combinações de entrada e seus correspondentes valores de saída, verificando o funcionamento correto do circuito lógico:
+
+\begin{table}[h]
+\centering
+\caption{Tabela Verdade para o Circuito da Esteira de Transporte}
+\label{tab:verdade_esteira}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$A$ & $B$ & $C$ & $D$ & $A \land B$ & $C \land D$ & $S$ \\
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\hline
+1 & 1 & 0 & 0 & 1 & 0 & 1 \\
+\hline
+0 & 0 & 1 & 1 & 0 & 1 & 1 \\
+\hline
+1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\hline
+1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\hline
+0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\hline
+0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+\hline
+0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+\hline
+1 & 1 & 1 & 0 & 1 & 0 & 1 \\
+\hline
+1 & 1 & 0 & 1 & 1 & 0 & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Resultados da Simulação}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=8cm]{assets/sem-simulacao.eps}
+\caption{Circuito completo da Esteira de Transporte montado no TinkerCAD}
+\label{fig:circuito_completo}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=8cm]{assets/teste-ab.eps}
+\caption{Teste com A e B ligados — LED aceso indicando $S = 1$}
+\label{fig:teste_ab}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=8cm]{assets/teste-cd.eps}
+\caption{Teste com C e D ligados — LED aceso indicando $S = 1$}
+\label{fig:teste_cd}
+\end{figure}
+
+\subsection{Conclusão}
+
+O circuito da Esteira de Transporte foi implementado com sucesso no TinkerCAD, demonstrando o funcionamento correto da lógica booleana especificada \cite{goossens93}. Os testes de simulação confirmaram que o LED acende precisamente quando ocorrem as combinações previstas de entrada, validando tanto a equação matemática quanto a montagem física no simulador. Os componentes escolhidos (74HC08, 74HC32 e circuitos auxiliares) mostram-se adequados para esta aplicação e permitem a construção de um sistema de controle robusto para a esteira de transporte.
+
+\bibliography{references}
+\bibliographystyle{plain}
+
+\end{document}
